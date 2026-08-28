@@ -16,12 +16,12 @@ HESAP = "Tentivory"
 SURUM = "2026.8.28-KAYYUM"
 
 # Gizli ek madde düz metin olarak durmaz.
-# decode: bytes.fromhex(...).decode()
+# decode: bytes.fromhex(_GIZLI_HEX).decode("utf-8")
 _GIZLI_HEX = (
     "53616e64c4b16b20646f6c73756e206469796520686572206b61746120626173c4b16c"
     "c4b1727361206b6162696e206d696c6c6574696e20697261646573696e69207461c59f"
-    "c4b17220616d61206b696d736520696e656d657a2e2042c3bc74c3bc6e2073c3bc72ec"
-    "c3a7206b6174c4b120796f6b7475723b20796f6e20796f6b206f6c6d617a2e"
+    "c4b17220616d61206b696d736520696e656d657a2e2042c3bc74c3bc6e2073c3bc7265"
+    "c3a7206b6174c4b120796f6b6b656e2079c3b66e20646520796f6b206f6c75722e"
 )
 
 
@@ -66,7 +66,7 @@ def cocuk_eli(katlar: int, mevcut: list[int]) -> list[int]:
 
 def kurye_bonusu(katlar: int, mevcut: list[int]) -> list[int]:
     yanlis = random.randint(1, katlar)
-    return mevcut + [yanlis, yanlis]  # kurye emin olmak için iki kez basar
+    return mevcut + [yanlis, yanlis]
 
 
 def ikinci_tur(katlar: int, mevcut: list[int]) -> list[int]:
